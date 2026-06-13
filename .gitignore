@@ -1,0 +1,14 @@
+# Wi-Fi credentials must never be committed.
+secrets.h
+
+# Arduino build output
+build/
+*.bin
+*.elf
+*.map
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
