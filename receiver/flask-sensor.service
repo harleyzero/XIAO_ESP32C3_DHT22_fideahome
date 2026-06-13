@@ -1,0 +1,19 @@
+[Unit]
+Description=Temperature and humidity Flask API
+After=network-online.target mariadb.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zero
+Group=www-data
+WorkingDirectory=/home/zero/scripts/sensor-api
+EnvironmentFile=/home/zero/scripts/sensor-api/.env
+ExecStart=/home/zero/scripts/sensor-api/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:5000 server:app
+Restart=always
+RestartSec=5
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
